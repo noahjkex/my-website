@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NJCIOUS.exe</title>
+    <!-- Step 11: Pixel Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        /* Step 4: Import Font */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        /* Step 3: Theme Colors */
+        :root {
+            --red: #2e602e; /* Scout green */
+            --darkred: #1b3d1b;
+            --pink: #ddc7a1; /* parchment */
+            --lightpink: #f3eedc;
+            --checker1: #d8ccb0;
+            --checker2: #ece3d0;
+            --white: #f8f5cf;
+            --gray: #6d6d6d;
+            --darkgray: #3a3a3a;
+            --text: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Step 4: Change Body Font */
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: var(--checker1);
+            background-image: 
+                linear-gradient(45deg, var(--checker2) 25%, transparent 25%, transparent 75%, var(--checker2) 75%, var(--checker2)),
+                linear-gradient(45deg, var(--checker2) 25%, transparent 25%, transparent 75%, var(--checker2) 75%, var(--checker2));
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Step 5: Colossal Titan Background */
+        .ask-screen {
+            background: url("colossal.jpg") no-repeat center center;
+            background-size: cover;
+            position: fixed;
+            inset: 0;
+            z-index: 1; 
+            display: none; /* Hidden until intro clicked */
+        }
+
+        /* Windows 95 Style Interface */
+        .window {
+            background: var(--pink);
+            border: 4px solid var(--white);
+            border-right-color: var(--darkgray);
+            border-bottom-color: var(--darkgray);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 450px;
+            padding: 4px;
+            position: absolute;
+            display: none; /* Hidden initially */
+            z-index: 10;
+        }
+
+        .title-bar {
+            background: var(--red);
+            color: var(--white);
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            border: 2px solid var(--darkred);
+        }
+
+        .title-controls span {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background: var(--checker1);
+            border: 2px solid var(--white);
+            border-right-color: var(--darkgray);
+            border-bottom-color: var(--darkgray);
+            margin-left: 4px;
+        }
+
+        .window-content {
+            padding: 20px;
+            text-align: center;
+            background: var(--lightpink);
+            border: 2px solid var(--darkgray);
+            border-right-color: var(--white);
+            border-bottom-color: var(--white);
+            margin-top: 4px;
+        }
+
+        /* Step 6: CSS for Pixel Eren */
+        .px-eren {
+            width: 80px;
+            image-rendering: pixelated;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        .ask-question {
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            font-family: inherit;
+            padding: 12px 20px;
+            background: var(--checker1);
+            border: 4px solid var(--white);
+            border-right-color: var(--darkgray);
+            border-bottom-color: var(--darkgray);
+            cursor: pointer;
+            font-size: 12px;
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            border: 4px solid var(--darkgray);
+            border-right-color: var(--white);
+            border-bottom-color: var(--white);
+        }
+
+        .btn-yes {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .btn-no {
+            background: #8b2222;
+            color: var(--white);
+            position: relative;
+        }
+
+        /* Letter Screen Formatting */
+        .letter-content {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 10px;
+        }
+
+        .letter-content h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--red);
+        }
+
+        .music-player {
+            margin-top: 30px;
+            background: var(--pink);
+            padding: 10px;
+            border: 2px solid var(--darkgray);
+            border-right-color: var(--white);
+            border-bottom-color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .music-player input {
+            flex: 1;
+            font-family: inherit;
+            font-size: 8px;
+            padding: 8px;
+            background: var(--lightpink);
+            border: 2px inset var(--darkgray);
+            color: var(--text);
+        }
+
+        /* Falling AoT Symbols Animation */
+        .particle {
+            position: fixed;
+            top: -10vh;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Envelope Intro Screen */
+        .intro {
+            cursor: pointer;
+            text-align: center;
+            z-index: 20;
+        }
+        
+        .envelope-icon {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background applied via class as per Step 5 -->
+    <div class="ask-screen" id="bg-screen"></div>
+
+    <!-- Intro Envelope -->
+    <div class="intro" id="intro-screen">
+        <div class="envelope-icon">✉️</div>
+        <p style="margin-top:20px; background:var(--pink); padding:10px; border:4px solid var(--white); border-right-color:var(--darkgray); border-bottom-color:var(--darkgray); font-size:12px;">Click to Open</p>
+    </div>
+
+    <!-- Ask Screen -->
+    <div class="window" id="ask-window">
+        <div class="title-bar">
+            <!-- Step 7: Change Window Title -->
+            <div class="win-title">⚔ NJCIOUS.exe</div>
+            <div class="title-controls"><span></span><span></span><span></span></div>
+        </div
+        <div class="window-content">
+            <!-- Step 6: Replace cat with Pixel Eren -->
+            <img src="eren-pixel.png" class="px-eren" alt="Eren" onerror="this.src='https://via.placeholder.com/80?text=Eren'">
+            
+            <!-- Step 7: Change Question Text -->
+            <div class="ask-question">Will you keep moving forward with me?</div>
+            <div class="buttons">
+                <button class="btn btn-yes" id="btn-yes">YES</button>
+                <button class="btn btn-no" id="btn-no">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Screen -->
+    <div class="window" id="letter-window">
+        <div class="title-bar">
+            <div class="win-title">⚔ NJCIOUS.exe - Letter</div>
+            <div class="title-controls"><span></span><span></span><span></span></div>
+        </div>
+        <div class="window-content letter-content">
+            <h2>🦋 To My Freedom 🦋</h2>
+
+<p>Hello baby, I made this website just for you.</p>
+<br>
+
+<p>I don’t really have anything to say—I just really, really miss you right now. I can’t help it.</p>
+<br>
+
+<p>If there’s one thing I’ve learned, it’s that no matter how far apart I am from you, I still find my way back to you.</p>
+<br>
+
+<p>You became my ODM gear—get it? Because it’s the most important thing in AOT. Shshshs, I hope that makes sense.</p>
+<br>
+
+<p>And yeah, that’s it, baby. I just wanted to be a little poetic with this website and try something cool with all these pixelated thingyy hehe jeje.</p>
+<br>
+
+<p>I love you so much. Don’t ever forget that.</p>
+
+<p style="text-align: right;">— Yours truly</p>
+            <br>
+
+            <div class="music-player">
+                <span>🎵</span>
+                <input type="text" id="songInput" readonly>
+                <button class="btn" style="padding: 6px 12px; font-size: 10px;">PLAY</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Step 8: Change Hearts to AoT Symbols
+        const hchars = ['🕊️', '⚔️', '🌿', '☁️'];
+
+        // Function to create falling symbols
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.innerText = hchars[Math.floor(Math.random() * hchars.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = Math.random() * 3 + 2 + 's';
+            particle.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 5000);
+        }
+
+        // DOM Elements
+        const introScreen = document.getElementById('intro-screen');
+        const askWindow = document.getElementById('ask-window');
+        const letterWindow = document.getElementById('letter-window');
+        const bgScreen = document.getElementById('bg-screen');
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+
+        let particleInterval;
+
+        // Intro Click -> Open Ask Screen
+        introScreen.addEventListener('click', () => {
+            introScreen.style.display = 'none';
+            bgScreen.style.display = 'block'; // Shows colossal background
+            askWindow.style.display = 'block';
+            particleInterval = setInterval(createParticle, 400); // Start falling symbols
+        });
+
+        // The "Moving" NO Button functionality
+        btnNo.addEventListener('mouseover', () => {
+            // Calculate random positions bounded within the viewport
+            const x = Math.random() * (window.innerWidth - askWindow.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - askWindow.offsetHeight - 50);
+            
+            // Constrain it to stay on-screen
+            askWindow.style.left = Math.max(10, x) + 'px';
+            askWindow.style.top = Math.max(10, y) + 'px';
+        });
+
+        // YES Click -> Open Letter Screen
+        btnYes.addEventListener('click', () => {
+            askWindow.style.display = 'none';
+            letterWindow.style.display = 'block';
+            
+            // Re-center window dynamically in case it moved
+            letterWindow.style.left = '50%';
+            letterWindow.style.top = '50%';
+            letterWindow.style.transform = 'translate(-50%, -50%)';
+
+            // Optional: Hide Titan BG so letter is easier to read
+            bgScreen.style.display = 'none'; 
+
+            // Step 10: Add Music (Pre-fill with AoT song link)
+            document.getElementById('songInput').value = 'https://www.youtube.com/watch?v=0JpLqmkCDEc';
+        });
+    </script>
+</body>
+</html>
